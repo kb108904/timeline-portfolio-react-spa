@@ -1,8 +1,6 @@
 import './App.css'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import MainPage from './pages/main/mainPage'
-// import Timeline from './features/timeline/timeline'
-import Menu from './features/menu/menu';
 import ResumePage from './pages/resume/resumePage';
 import ProjectPage from './pages/project/projectPage';
 import CollapsibleContainer from './features/CollapsibleContainer/CollapsibleContainer';
@@ -22,9 +20,7 @@ function App() {
               <SideBar />
             </div>
           </CollapsibleContainer>
-
           <div className='w-100 cust-scrollbar-lg d-flex flex-column'>
-            <Menu/>
             <Routes>
               <Route index element={<Navigate to='/home' replace />} />
               <Route path='/home' element={<MainPage />} />

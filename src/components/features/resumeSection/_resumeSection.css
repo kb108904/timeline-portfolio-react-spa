@@ -1,6 +1,9 @@
 .autoShow {
     animation: autoShowAnimation both;
     animation-timeline: view(80% 5%);
+    animation-iteration-count: 1;
+    -moz-animation: autoShowAnimation both;
+    -moz-animation-timeline: view(80% 5%);
 }
 @keyframes autoShowAnimation {
     from{
@@ -12,9 +15,45 @@
     }
 }
 
+.autoShowAlt {
+    animation: autoShowAnimationAlt both;
+    animation-timeline: view(80% 5%);
+    -moz-animation: autoShowAnimationAlt both;
+    -moz-animation-timeline: view(80% 5%);
+}
+@keyframes autoShowAnimationAlt {
+    from{
+        opacity: 0;
+        transform: translateX(-500px) scale(1);
+    }to{
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.autoShowAltLeft {
+    animation: autoShowAnimationAltLeft both;
+    animation-timeline: view(95% 5%);
+    -moz-animation: autoShowAnimationAltLeft both;
+    -moz-animation-timeline: view(95% 5%);
+}
+@keyframes autoShowAnimationAltLeft {
+    from{
+        opacity: 0;
+        transform: translateX(500px) scale(1);
+    }to{
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
 .resume-section {
     display: flex;
     align-items: center;
+    justify-content: center;
+    padding: 50px;
+    border-bottom: 1px solid #ccc;
+    overflow: clip;
     margin: 20px 0;
 }
 

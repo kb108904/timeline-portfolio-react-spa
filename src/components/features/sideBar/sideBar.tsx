@@ -43,7 +43,26 @@ export default function SideBar(): JSX.Element {
     return (
       <div className="sidebar menu-bg cust-scrollbar overflow-auto" data-testid="sidebar">
         <h4 className="text-center mb-4">Project Portfolio</h4>
+        <div className='d-flex gap-3 mb-3'>
+        <Link
+            to={`/home`}
+            className={`list-group-item list-group-item-action`}
+          >
+            <div className="d-flex align-items-center">
+              <span className="sidebar-item-text">Home</span>
+            </div>
+          </Link>
+          <Link
+            to={`/resume`}
+            className={`list-group-item list-group-item-action`}
+          >
+            <div className="d-flex align-items-center">
+              <span className="sidebar-item-text">Skills</span>
+            </div>
+          </Link>
+        </div>
         <div className="list-group drop-shadow">
+
           {items.map((item) => (
             <Link
               key={stringToPseudoUUID(item.date)}

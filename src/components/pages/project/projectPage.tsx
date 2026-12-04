@@ -5,6 +5,7 @@ import { useState } from 'react';
 import getThumbnailPath from '../../../utils/getBucketThumbnail';
 import MarkdownView from '../../features/MarkdownView/MarkdownView';
 import { useFiles } from '../../../contexts/FilesContext';
+import getFileName from '../../../utils/getFileName';
 
 export default function ProjectPage(): JSX.Element {
     const { id } = useParams<{ id: string }>()
@@ -34,7 +35,7 @@ export default function ProjectPage(): JSX.Element {
 
     return (
 
-        <div className="parent container bg container-scroll mb-1" data-testid='projectPage'>
+        <div className="parent container bg container-scroll m-1" data-testid='projectPage'>
             <div className='m-3'>
                 <div className="col-12 mx-auto">
                     <h1>{selectedItem.pageName}</h1>
@@ -97,19 +98,4 @@ export default function ProjectPage(): JSX.Element {
             </div>
         </div>
     );
-}
-
-function getFileName(fullName: string | undefined): string {
-    let fileNameOutput: string = fullName ?? ''
-
-    if (fileNameOutput.includes('.')) {
-        const lastIndex = fileNameOutput.lastIndexOf('.')
-        fileNameOutput = fileNameOutput.slice(0, lastIndex)
-    }
-
-    if (fileNameOutput.includes('/')) {
-        const lastIndex = fileNameOutput.lastIndexOf('/')
-        fileNameOutput = fileNameOutput.slice(lastIndex + 1)
-    }
-    return fileNameOutput
 }

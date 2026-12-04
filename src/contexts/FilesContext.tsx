@@ -54,7 +54,7 @@ function useS3Data() {
         fetchData()
     }, [])
 
-    return { items, isLoading, error, setItems }
+    return { items, isLoading, error }
 }
 
 
@@ -123,7 +123,7 @@ async function fetchTextContents(s3Client: S3Client, items: TimelineItem[], setI
 }
 
 function FilesProvider({ children }: { children: ReactNode }) {
-    const { items, isLoading, error, setItems } = useS3Data()
+    const { items, isLoading, error} = useS3Data()
     const [selectedItem, setSelectedItem] = useState<TimelineItem | null>(null)
 
     const getItemByDate = useCallback((date: string | undefined): TimelineItem | undefined => {

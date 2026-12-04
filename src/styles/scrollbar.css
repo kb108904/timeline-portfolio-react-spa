@@ -21,6 +21,7 @@
 }
 
 .cust-scrollbar-lg {
+    overflow: auto;
     scrollbar-color: var(--darkest-accent) var(--neutral-bg);
 }
 

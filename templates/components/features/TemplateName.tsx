@@ -1,4 +1,4 @@
-import './_TemplateName.css'
+import './_templateName.css'
 
 interface TemplateNameProps {}
 
