@@ -51,7 +51,7 @@ function useS3Data() {
             }
         }
 
-        fetchData()
+        void fetchData()
     }, [])
 
     return { items, isLoading, error }

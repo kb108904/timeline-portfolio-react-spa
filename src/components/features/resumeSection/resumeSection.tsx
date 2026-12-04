@@ -12,7 +12,7 @@ interface ResumeSectionProps {
 export default function ResumeSection({ logoUrl, companyName, position, dates, description, justification }: ResumeSectionProps): JSX.Element {
 
     return (
-        <div className={`autoShow d-flex flex-column resume-section ${justification === 'left' ? 'left-aligned flex-lg-row-reverse' : 'right-aligned flex-lg-row'}`}>
+        <div data-testid="resumeSection" className={`autoShow d-flex flex-column resume-section ${justification === 'left' ? 'left-aligned flex-lg-row-reverse' : 'right-aligned flex-lg-row'}`}>
             
             <img src={logoUrl} alt={`${companyName} Logo`} className="companyLogo" />
 

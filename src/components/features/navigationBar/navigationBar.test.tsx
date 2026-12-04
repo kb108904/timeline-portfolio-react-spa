@@ -1,8 +1,8 @@
 
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import NavigationBar from './NavigationBar.css';
 import { MemoryRouter } from 'react-router-dom';
+import NavigationBar from './navigationBar';
 
 
 describe('<NavigationBar />', () => {
