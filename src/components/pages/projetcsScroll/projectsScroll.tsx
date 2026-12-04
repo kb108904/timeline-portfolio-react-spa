@@ -22,7 +22,7 @@ export default function ProjectsScroll(): JSX.Element {
   }
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div data-testid="projectsScroll">Loading...</div>;
   } else if (error != null) {
     console.log('Error: ' + error.toString());
     return <div>Error.</div>;

@@ -1,14 +1,14 @@
 
-import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ProjectsScroll from './projectsScroll';
-import { MemoryRouter } from 'react-router-dom';
+import { render, screen } from '../../../test/testUtils';
+
 
 
 describe('<ProjectsScroll />', () => {
     test('it should mount', () => {
 
-        render(<ProjectsScroll />, { wrapper: MemoryRouter });
+        render(<ProjectsScroll />);
 
         const projectsScroll = screen.getByTestId('projectsScroll');
 

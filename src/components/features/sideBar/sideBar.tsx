@@ -35,13 +35,13 @@ export default function SideBar(): JSX.Element {
   };
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div data-testid="sideBar">Loading...</div>;
   } else if (error != null) {
     console.log('Error: ' + error.toString());
     return <div>Error.</div>;
   } else {
     return (
-      <div className="sidebar menu-bg cust-scrollbar overflow-auto" data-testid="sidebar">
+      <div className="sidebar menu-bg cust-scrollbar overflow-auto" data-testid="sideBar">
         <h4 className="text-center mb-4">Project Portfolio</h4>
         <div className='d-flex gap-3 mb-3'>
         <Link
