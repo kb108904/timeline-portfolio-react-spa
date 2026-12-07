@@ -17,7 +17,7 @@ interface NavigationBarProps {
 export default function NavigationBar({ sectionLinks, projectsDropList }: NavigationBarProps): JSX.Element {
     return (
         <nav data-testid="navigationBar" id="navbar-example2" className="navbar navbar-light bg-light">
-            <a className="navbar-brand" href="#">Navbar</a>
+            
             <ul className="nav nav-pills">
                 {sectionLinks?.map((sectionLink) => (
                     <li className="nav-item" key={stringToPseudoUUID(sectionLink.id)}>

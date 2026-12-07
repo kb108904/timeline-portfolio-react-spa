@@ -2,7 +2,7 @@ import { useFiles } from '../../../contexts/FilesContext';
 import NavigationBar from '../../features/navigationBar/navigationBar';
 import ResumeSection from '../../features/resumeSection/resumeSection';
 import ProjectsScroll from '../projetcsScroll/projectsScroll';
-import ResumePage from '../resume/resumePage';
+import SkillsSection from '../skillsSection/skillsSection';
 import './_mainPage.css'
 
 export default function MainPage(): JSX.Element {
@@ -11,28 +11,26 @@ export default function MainPage(): JSX.Element {
     return (
 
         <div className='mainPage container mt-4' data-testid='mainPage'>
-            <NavigationBar 
-            sectionLinks={[{id:'skillsLinks', title:'Skills Links'},{id:'resumeLinks', title:'Resume Links'}]} 
-            projectsDropList={{items:items, isLoading:isLoading, error:error}}
-            />
-            <div className=''>
-                <h1>Main page component created</h1>
-                Welcome to my Projects & Experience site! Here, I showcase the projects I’ve worked on, maintain a chronological
-                log of my progress, and provide an overview of my professional experiences. I’m using this project to sharpen my
-                web development skills, focusing on creating a responsive design and streamlining updates. A simple git push to
-                my content repo triggers a GitHub Action to deploy updates seamlessly. The site is built with React, served by
-                Netlify, and continuously QA-ed through GitHub and Netlify build actions.
-            </div>
 
-            <h2 id="skillsLinks">Skills Links</h2>
-            <ResumePage />
-            <h2 id="resumeLinks">Resume Links</h2>
+            <header className="mainHeader">
+                <p className="mainHeader__eyebrow">Software Engineer — Projects &amp; Experience</p>
+                <h1 className="mainHeader__title">Kevin Brown 2nd</h1>
+                <p className="mainHeader__intro">
+                    This site is a running log of the projects I've built and tinkered with, plus an overview
+                    of my professional experience. Browse the skills below, scroll through the project log
+                    at the bottom, or check my work history in between.
+                </p>
+                <p className="mainHeader__stack">React · Netlify · GitHub Actions</p>
+            </header>
+
+            <SkillsSection/>
+            
             <ResumeSection
-                logoUrl="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Logo_of_JPMorganChase_2024.svg/512px-Logo_of_JPMorganChase_2024.svg.png"
+                logoUrl="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Logo_of_JPMorganChase_2024.svg/330px-Logo_of_JPMorganChase_2024.svg.png"
                 companyName="JPMorgan Chase & Co."
                 position="Software Engineer III"
                 dates="February 2018 - Present"
-                description="Responsible for developing, testing, and deploying scalable enterprise solutions in a fast-paced financial environment. Contributed to the creation of web applications and RESTful services using Java, Spring Boot, and Angular, enhancing the user experience for Chase customers. Collaborated across teams to implement CI/CD practices and utilized tools like Jenkins and Github for seamless deployment."
+                description="Responsible for developing features and tests as a scalable enterprise solutions in a fast-paced financial environment. Contributed to the creation of web applications and RESTful services using Java, Spring Boot, and Angular, enhancing the user experience for Chase customers. Collaborated across teams to implement CI/CD practices and utilized tools like Jenkins and Github for seamless deployment."
                 justification="right"
             />
             <ResumeSection

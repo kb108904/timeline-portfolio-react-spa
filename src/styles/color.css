@@ -1,10 +1,17 @@
+/*
+ * Legacy theme variables, aliased to the dark design tokens defined in
+ * index.css (--ink-950, --ink-900, --paper, --accent, --line) instead of
+ * their original pale-blue hex values. Every selector below is unchanged —
+ * they still read these same six variables — so the navbar, sidebar,
+ * cards, and menu all re-theme automatically.
+ */
 :root {
-    --light-bg: #E6EDF6;
-    --secondary-light-bg: #9DE6F6;
-    --neutral-bg: #A9C4DD;
-    --dark-accent: #4CA4B8;
-    --darker-accent: #176273;
-    --darkest-accent: #004080;
+    --light-bg: var(--ink-950);
+    --secondary-light-bg: #2b2833; /* one step lighter than --ink-900, for hover states */
+    --neutral-bg: var(--ink-900);
+    --dark-accent: color-mix(in srgb, var(--accent) 20%, var(--ink-900));
+    --darker-accent: var(--line);
+    --darkest-accent: var(--paper);
 }
 
 .container,
@@ -35,7 +42,7 @@ button:focus, .btn:focus {
 }
 
 a {
-    color: var(--neutral-bg);
+    color: var(--darkest-accent);
 }
 
 .card {
@@ -63,7 +70,7 @@ a {
     background-color: var(--dark-accent);
     border: none;
     border-bottom: 1px dotted var(--darker-accent);
-    color: black;
+    color: var(--darkest-accent);
 }
 
 .sidebar .list-group-item:hover,
