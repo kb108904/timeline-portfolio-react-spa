@@ -223,6 +223,60 @@
   text-overflow: ellipsis;
 }
 
+/* ---- Back to top ---- */
+
+.backToTop {
+  position: fixed;
+  right: 2.5rem;
+  bottom: 2.5rem;
+  bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0.6rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--ink-900);
+  color: var(--paper-dim);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+  z-index: 20;
+}
+
+.backToTop__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.backToTop--visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.backToTop:hover,
+.backToTop:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.backToTop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backToTop {
+    transition: opacity 0.15s ease;
+    transform: none;
+  }
+}
+
 /* ---- Lightbox ---- */
 
 .lightbox {

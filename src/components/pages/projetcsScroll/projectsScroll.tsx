@@ -1,6 +1,6 @@
 import './_projectsScroll.css'
 import stringToPseudoUUID from '../../../utils/v3UUIDEncode';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useFiles } from '../../../contexts/FilesContext';
 import getThumbnailPath from '../../../utils/getBucketThumbnail';
 import MarkdownView from '../../features/MarkdownView/MarkdownView';
@@ -9,6 +9,23 @@ import getFileName from '../../../utils/getFileName';
 interface LightboxState {
   path: string;
   name: string;
+}
+
+/**
+ * Finds the nearest ancestor that actually scrolls, so a scroll listener
+ * works whether the page scrolls on `window` or inside a contained wrapper
+ * (e.g. a `.cust-scrollbar-lg` panel). Falls back to `window`.
+ */
+function getScrollParent(node: HTMLElement | null): HTMLElement | Window {
+  let el = node?.parentElement ?? null;
+  while (el) {
+    const { overflowY } = window.getComputedStyle(el);
+    if (overflowY === 'auto' || overflowY === 'scroll') {
+      return el;
+    }
+    el = el.parentElement;
+  }
+  return window;
 }
 
 function formatDate(raw: string): { day: string; month: string; year: string } {
@@ -26,6 +43,8 @@ function formatDate(raw: string): { day: string; month: string; year: string } {
 export default function ProjectsScroll(): JSX.Element {
   const { items, isLoading, error } = useFiles();
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent): void {
@@ -34,6 +53,30 @@ export default function ProjectsScroll(): JSX.Element {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    function handleScroll(): void {
+      if (!sectionRef.current) return;
+      // Show once the section's own header has scrolled out of view, rather
+      // than a fixed pixel count, so this works no matter where in the page
+      // ProjectsScroll is mounted. getBoundingClientRect is always relative
+      // to the viewport regardless of which element is actually scrolling.
+      setShowBackToTop(sectionRef.current.getBoundingClientRect().top < -200);
+    }
+
+    const scrollParent = getScrollParent(sectionRef.current);
+    handleScroll();
+    scrollParent.addEventListener('scroll', handleScroll, { passive: true });
+    return () => scrollParent.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  function scrollToTop(): void {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sectionRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
 
   if (isLoading) {
     return (
@@ -53,7 +96,7 @@ export default function ProjectsScroll(): JSX.Element {
   }
 
   return (
-    <div className="projectsScroll" data-testid="projectsScroll">
+    <div className="projectsScroll" data-testid="projectsScroll" ref={sectionRef}>
       <header className="logHeader">
         <h1 className="logHeader__title">Project Log</h1>
         <p className="logHeader__meta">
@@ -124,6 +167,19 @@ export default function ProjectsScroll(): JSX.Element {
           );
         })}
       </ol>
+
+      <button
+        type="button"
+        className={`backToTop ${showBackToTop ? 'backToTop--visible' : ''}`}
+        aria-hidden={!showBackToTop}
+        tabIndex={showBackToTop ? 0 : -1}
+        onClick={scrollToTop}
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path d="M12 5 L19 13 L16.5 13 L12 8.3 L7.5 13 L5 13 Z" fill="currentColor" />
+        </svg>
+        <span className="backToTop__label">Top</span>
+      </button>
 
       {lightbox && (
         <div
