@@ -1,6 +1,7 @@
 import './_projectsScroll.css'
 import stringToPseudoUUID from '../../../utils/v3UUIDEncode';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useFiles } from '../../../contexts/FilesContext';
 import getThumbnailPath from '../../../utils/getBucketThumbnail';
 import MarkdownView from '../../features/MarkdownView/MarkdownView';
@@ -11,22 +12,7 @@ interface LightboxState {
   name: string;
 }
 
-/**
- * Finds the nearest ancestor that actually scrolls, so a scroll listener
- * works whether the page scrolls on `window` or inside a contained wrapper
- * (e.g. a `.cust-scrollbar-lg` panel). Falls back to `window`.
- */
-function getScrollParent(node: HTMLElement | null): HTMLElement | Window {
-  let el = node?.parentElement ?? null;
-  while (el) {
-    const { overflowY } = window.getComputedStyle(el);
-    if (overflowY === 'auto' || overflowY === 'scroll') {
-      return el;
-    }
-    el = el.parentElement;
-  }
-  return window;
-}
+
 
 function formatDate(raw: string): { day: string; month: string; year: string } {
   const d = new Date(raw);
@@ -64,10 +50,17 @@ export default function ProjectsScroll(): JSX.Element {
       setShowBackToTop(sectionRef.current.getBoundingClientRect().top < -200);
     }
 
-    const scrollParent = getScrollParent(sectionRef.current);
+    // Scroll events don't bubble, but they ARE still delivered to ancestors
+    // during the capture phase — so listening on `document` with capture
+    // catches a scroll on window *or* on any scrollable container in the
+    // page, without needing to know (or correctly guess) which one it is.
     handleScroll();
-    scrollParent.addEventListener('scroll', handleScroll, { passive: true });
-    return () => scrollParent.removeEventListener('scroll', handleScroll);
+    document.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      document.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   function scrollToTop(): void {
